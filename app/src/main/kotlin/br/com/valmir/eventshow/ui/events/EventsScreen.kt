@@ -4,6 +4,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -63,7 +64,11 @@ fun EventList(
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             items(events, key = Event::id) { event ->
-                EventListItem(event = event, onClick = { onItemClick(event.id) })
+                EventListItem(
+                    event = event,
+                    onClick = { onItemClick(event.id) },
+                    modifier = Modifier.fillMaxWidth(),
+                )
             }
         }
     }
