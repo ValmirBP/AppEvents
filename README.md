@@ -1,48 +1,57 @@
 # EventShow
 
-Event ticketing app for Android. Browse upcoming events, buy tickets with a
-mock boleto payment and get an access code for the venue entrance. Events are
-served in real time from Firebase and nearby ones are shown on a map.
+Aplicativo Android de venda de ingressos para eventos, escrito em Kotlin com
+Jetpack Compose. Projeto de estudo: os eventos são mocados e o pagamento por
+boleto é simulado.
 
-## Features
+## Funcionalidades
 
-- Sign in with email/password or Google (Credential Manager)
-- Live event list backed by Firebase Realtime Database
-- Ticket purchase flow with boleto generation (mock)
-- Purchase history with per-event access codes
-- Map of nearby events
+- Login por e-mail/senha e com conta Google (Firebase Authentication)
+- Lista de eventos em tempo real (Firebase Realtime Database)
+- Detalhe do evento com geração de boleto simulada
+- Histórico de compras e código de acesso ao evento
+- Mapa dos eventos com OpenStreetMap (sem chave de API)
 
-## Tech stack
+## Stack
 
-- Kotlin, single-activity architecture
-- Jetpack Compose with Material 3
-- Type-safe Navigation Compose
-- ViewModel + StateFlow
-- Firebase Authentication and Realtime Database
-- Maps Compose
+- Kotlin, Jetpack Compose (Material 3), Navigation Compose
+- ViewModel + StateFlow, coroutines
+- Firebase Auth (Credential Manager para o login Google) e Realtime Database
+- osmdroid (OpenStreetMap)
+- Gradle com Kotlin DSL e version catalog
 
-## Getting started
+## Configuração
 
-1. Clone the repository and open it in Android Studio.
-2. Add your Firebase config: place `google-services.json` under `app/`
-   (a project with Authentication and Realtime Database enabled).
-3. Add a Maps API key to `local.properties`:
+O projeto compila com o Android Studio atual (AGP 9.x, SDK 37).
 
-   ```properties
-   MAPS_API_KEY=your_key_here
+### 1. Firebase
+
+1. Crie um projeto no [console do Firebase](https://console.firebase.google.com/).
+2. Registre o app Android com o pacote `br.com.valmir.eventshow` e adicione o
+   SHA-1 do seu keystore de debug (necessário para o login Google):
+
+   ```
+   ./gradlew signingReport
    ```
 
-4. Run the `app` configuration on a device or emulator (minSdk 24).
+3. Baixe o `google-services.json` e salve em `app/google-services.json`.
+   O arquivo é ignorado pelo git — cada máquina usa o seu.
+4. Em **Authentication → Sign-in method**, ative **E-mail/senha** e **Google**.
 
-## Project structure
+### 2. Realtime Database
+
+1. Crie o database no console do Firebase.
+2. Importe o arquivo [`firebase/events-seed.json`](firebase/events-seed.json)
+   na raiz do database (⋮ → *Importar JSON*).
+
+### 3. Rodar
 
 ```
-app/src/main/kotlin/br/com/valmir/eventshow/
-├── MainActivity.kt        # Single activity, edge-to-edge Compose host
-├── data/                  # Firebase repositories and domain model
-└── ui/                    # Screens, view models and theme
+./gradlew installDebug
 ```
 
-## Author
+O mapa não precisa de configuração: os tiles vêm do OpenStreetMap.
+
+## Autor
 
 Valmir de Barros Pedro — valmirpsn@gmail.com

@@ -10,3 +10,6 @@ captures/
 .cxx/
 .idea/
 .kotlin/
+
+# Firebase config — baixe do console e mantenha local
+app/google-services.json
