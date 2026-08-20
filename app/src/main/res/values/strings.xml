@@ -1,47 +1,47 @@
 <resources>
-
     <string name="app_name">EventShow</string>
-    <string name="title_eventos">Eventos</string>
-    <string name="title_mapa">Mapa</string>
-    <string name="title_historico">Compras</string>
-    <string name="title_sair">Logout</string>
-    <string name="cadastro">Cadastro</string>
-    <string name="info">Digite as informações solicitadas abaixo para realizar o cadastro</string>
-    <string name="nome">Nome</string>
+
+    <string name="login_subtitle">Entre para descobrir e garantir seu lugar nos próximos eventos.</string>
     <string name="email">E-mail</string>
-    <string name="senha">Senha</string>
-    <string name="btnCad">Cadastrar</string>
-    <string name="detCompra">Detalhe da Compra</string>
-    <string name="data">DD/MM/AAAA</string>
-    <string name="qntdIngCompra">Qntda de Ingressos</string>
-    <string name="infoCompra">Toque no botão para gerar seu código de acesso ao evento</string>
-    <string name="btnCod">Código</string>
-    <string name="infoCod">Seu Código é</string>
-    <string name="codigo">XXX-XXX</string>
-    <string name="detEvento">Detalhe do evento</string>
-    <string name="evento">Evento1</string>
-    <string name="compIng">Comprar ingresso</string>
-    <string name="btnMais">+</string>
-    <string name="btnMenos">-</string>
-    <string name="zero">0</string>
-    <string name="todosEventos">Todos os eventos</string>
-    <string name="histCompra">Hitórico de compras</string>
-    <string name="infoLogin">Faça o login ou cadastre-se para ter acesso às suas informações pessoais."</string>
-    <string name="btnFace">Entrar com Facebook</string>
-    <string name="btnGoogle">Entrar com Google</string>
-    <string name="ou">OU</string>
-    <string name="btnLogin">Entrar</string>
-    <string name="codBarra">XXXXX.XXXXXX XXXXX.XXXXXX XXXXX.XXXXXX X XXXXXXXXXXXXXX"</string>
-    <string name="infoBoleto">Utilize o número do código de barras abaixo para realizar o pagamento:"</string>
-    <string name="boleto">BOLETO</string>
-    <string name="vencimento">Vencimento</string>
-    <string name="valor">R$</string>
-    <string name="copiar">Copiar boleto</string>
-    <string name="infoPagBol">O boleto tem prazo de compesação de 3 dias úteis.</string>
-    <string name="gerarBoleto">Gerar boleto</string>
-    <string name="title_activity_maps">Map</string>
-    <string name="action_sign_in_facebook">Sign in com Facebook</string>
-    <string name="facebook_app_id">2357728814334395</string> <string name="fb_login_protocol_scheme">fb2357728814334395</string>
+    <string name="password">Senha</string>
+    <string name="sign_in">Entrar</string>
+    <string name="sign_in_google">Continuar com o Google</string>
+    <string name="or">ou</string>
+    <string name="create_account">Criar conta</string>
+    <string name="no_account">Ainda não tem uma conta?</string>
+    <string name="error_invalid_credentials">E-mail ou senha inválidos.</string>
+    <string name="error_google_sign_in">Não foi possível entrar com o Google.</string>
 
+    <string name="sign_up_title">Criar conta</string>
+    <string name="sign_up_subtitle">Informe seu e-mail e escolha uma senha com pelo menos 6 caracteres.</string>
+    <string name="sign_up">Cadastrar</string>
+    <string name="error_fill_fields">Preencha e-mail e senha.</string>
+    <string name="error_short_password">A senha deve ter pelo menos 6 caracteres.</string>
+    <string name="error_sign_up">Não foi possível criar a conta. Verifique os dados e tente novamente.</string>
 
+    <string name="tab_events">Eventos</string>
+    <string name="tab_map">Mapa</string>
+    <string name="tab_purchases">Compras</string>
+    <string name="sign_out">Sair</string>
+    <string name="back">Voltar</string>
+
+    <string name="events_empty">Nenhum evento disponível no momento.</string>
+    <string name="purchases_empty">Você ainda não comprou ingressos.</string>
+    <string name="purchases_hint">Toque em uma compra para ver o código de acesso.</string>
+
+    <string name="about_event">Sobre o evento</string>
+    <string name="tickets">Ingressos</string>
+    <string name="decrease">Diminuir</string>
+    <string name="increase">Aumentar</string>
+    <string name="generate_boleto">Gerar boleto</string>
+    <string name="boleto_title">Boleto gerado</string>
+    <string name="boleto_instructions">Use o código de barras abaixo para realizar o pagamento. A compensação leva até 3 dias úteis.</string>
+    <string name="copy_code">Copiar código</string>
+    <string name="code_copied">Código copiado.</string>
+
+    <string name="purchase_detail_title">Detalhe da compra</string>
+    <string name="access_code">Código de acesso</string>
+    <string name="access_code_hint">Apresente este código na entrada do evento.</string>
+
+    <string name="event_image">Imagem do evento</string>
 </resources>
