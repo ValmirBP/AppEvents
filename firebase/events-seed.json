@@ -1,37 +1,181 @@
 {
   "evento": [
     {
-      "nome": "IX Seminário Nacional do Centro de Memória",
+      "nome": "Festival de Inverno de Campinas",
       "data": "12/09/2026",
-      "endereco": "Centro de Memória Unicamp — Campinas, SP",
-      "sobre": "Seminário nacional com mesas-redondas e apresentações de pesquisa sobre memória, patrimônio e história regional.",
+      "endereco": "Parque Portugal (Lagoa do Taquaral) — Campinas, SP",
+      "sobre": "Três dias de shows ao ar livre com artistas nacionais, feira gastronômica e atrações para toda a família.",
       "codigo": "",
       "boleto": "",
       "img": 0
     },
     {
-      "nome": "am_be_do — Instituto de Artes",
-      "data": "26/09/2026",
-      "endereco": "Instituto de Artes da Unicamp — Campinas, SP",
-      "sobre": "Mostra coletiva de arte contemporânea com performances, instalações e conversas com os artistas.",
+      "nome": "IX Seminário Nacional do Centro de Memória",
+      "data": "18/09/2026",
+      "endereco": "Centro de Memória Unicamp — Campinas, SP",
+      "sobre": "Mesas-redondas e apresentações de pesquisa sobre memória, patrimônio e história regional.",
       "codigo": "",
       "boleto": "",
       "img": 1
     },
     {
-      "nome": "Liderança Avançada",
-      "data": "10/10/2026",
-      "endereco": "Espaço de eventos — Campinas, SP",
-      "sobre": "Workshop intensivo de liderança para gestores, com estudos de caso e dinâmicas em grupo.",
+      "nome": "Kotlin Everywhere Campinas",
+      "data": "26/09/2026",
+      "endereco": "Barão Geraldo — Campinas, SP",
+      "sobre": "Encontro da comunidade Android com palestras sobre Kotlin, Jetpack Compose e arquitetura de apps.",
       "codigo": "",
       "boleto": "",
       "img": 2
     },
     {
-      "nome": "Kotlin Everywhere",
+      "nome": "am_be_do — Instituto de Artes",
+      "data": "03/10/2026",
+      "endereco": "Instituto de Artes da Unicamp — Campinas, SP",
+      "sobre": "Mostra coletiva de arte contemporânea com performances, instalações e conversas com os artistas.",
+      "codigo": "",
+      "boleto": "",
+      "img": 3
+    },
+    {
+      "nome": "Liderança Avançada",
+      "data": "10/10/2026",
+      "endereco": "Expo D. Pedro — Campinas, SP",
+      "sobre": "Workshop intensivo de liderança para gestores, com estudos de caso e dinâmicas em grupo.",
+      "codigo": "",
+      "boleto": "",
+      "img": 0
+    },
+    {
+      "nome": "Noite do Jazz no Centro",
+      "data": "17/10/2026",
+      "endereco": "Estação Cultura — Campinas, SP",
+      "sobre": "Quarteto de jazz com repertório clássico e releituras brasileiras em uma noite única.",
+      "codigo": "",
+      "boleto": "",
+      "img": 1
+    },
+    {
+      "nome": "Feira do Livro de Campinas",
       "data": "24/10/2026",
-      "endereco": "Barão Geraldo — Campinas, SP",
-      "sobre": "Encontro da comunidade de desenvolvimento Android com palestras sobre Kotlin, Compose e arquitetura de apps.",
+      "endereco": "Praça Arautos da Paz — Campinas, SP",
+      "sobre": "Centenas de editoras, sessões de autógrafos, contação de histórias e bate-papos com autores.",
+      "codigo": "",
+      "boleto": "",
+      "img": 2
+    },
+    {
+      "nome": "Stand-up: Riso Aberto",
+      "data": "31/10/2026",
+      "endereco": "Teatro Iguatemi — Campinas, SP",
+      "sobre": "Noite de comédia com quatro humoristas do circuito nacional e participação da plateia.",
+      "codigo": "",
+      "boleto": "",
+      "img": 3
+    },
+    {
+      "nome": "Maratona de Programação",
+      "data": "07/11/2026",
+      "endereco": "Instituto de Computação da Unicamp — Campinas, SP",
+      "sobre": "Competição de algoritmos em equipes de três, com desafios de todos os níveis e premiação.",
+      "codigo": "",
+      "boleto": "",
+      "img": 0
+    },
+    {
+      "nome": "Orquestra Sinfônica ao Ar Livre",
+      "data": "14/11/2026",
+      "endereco": "Parque Taquaral — Campinas, SP",
+      "sobre": "Concerto gratuito da orquestra municipal com obras de Villa-Lobos e convidados especiais.",
+      "codigo": "",
+      "boleto": "",
+      "img": 1
+    },
+    {
+      "nome": "Festival Gastronômico de Barão",
+      "data": "21/11/2026",
+      "endereco": "Distrito de Barão Geraldo — Campinas, SP",
+      "sobre": "Restaurantes e food trucks da região com pratos autorais, música ao vivo e espaço kids.",
+      "codigo": "",
+      "boleto": "",
+      "img": 2
+    },
+    {
+      "nome": "Corrida Noturna 10K",
+      "data": "28/11/2026",
+      "endereco": "Circuito do Taquaral — Campinas, SP",
+      "sobre": "Prova noturna de 5K e 10K com percurso iluminado, kit atleta e medalha para todos os concluintes.",
+      "codigo": "",
+      "boleto": "",
+      "img": 3
+    },
+    {
+      "nome": "Teatro: O Auto da Compadecida",
+      "data": "05/12/2026",
+      "endereco": "Teatro Municipal José de Castro Mendes — Campinas, SP",
+      "sobre": "Montagem premiada do clássico de Ariano Suassuna com elenco de doze atores em cena.",
+      "codigo": "",
+      "boleto": "",
+      "img": 0
+    },
+    {
+      "nome": "DevFest Campinas",
+      "data": "12/12/2026",
+      "endereco": "Unicamp — Campinas, SP",
+      "sobre": "Conferência de tecnologia com trilhas de mobile, web, cloud e inteligência artificial.",
+      "codigo": "",
+      "boleto": "",
+      "img": 1
+    },
+    {
+      "nome": "Réveillon na Praça",
+      "data": "31/12/2026",
+      "endereco": "Largo do Rosário — Campinas, SP",
+      "sobre": "Virada do ano com shows, queima de fogos silenciosa e praça de alimentação.",
+      "codigo": "",
+      "boleto": "",
+      "img": 2
+    },
+    {
+      "nome": "Encontro de Food Trucks",
+      "data": "09/01/2027",
+      "endereco": "Parque Dom Pedro — Campinas, SP",
+      "sobre": "Edição de verão com trinta food trucks, cervejas artesanais e bandas locais.",
+      "codigo": "",
+      "boleto": "",
+      "img": 3
+    },
+    {
+      "nome": "Festival de Cinema Curta Campinas",
+      "data": "16/01/2027",
+      "endereco": "Museu da Imagem e do Som — Campinas, SP",
+      "sobre": "Mostra competitiva de curtas-metragens brasileiros com debates após as sessões.",
+      "codigo": "",
+      "boleto": "",
+      "img": 0
+    },
+    {
+      "nome": "Campeonato de E-sports",
+      "data": "23/01/2027",
+      "endereco": "Arena Golden — Campinas, SP",
+      "sobre": "Finais presenciais com as oito melhores equipes da temporada e transmissão ao vivo.",
+      "codigo": "",
+      "boleto": "",
+      "img": 1
+    },
+    {
+      "nome": "Feira de Vinil e Cultura Retrô",
+      "data": "30/01/2027",
+      "endereco": "Centro de Convivência — Campinas, SP",
+      "sobre": "Discos, HQs, games antigos e brechós em um fim de semana dedicado à nostalgia.",
+      "codigo": "",
+      "boleto": "",
+      "img": 2
+    },
+    {
+      "nome": "Aniversário do EventShow",
+      "data": "06/02/2027",
+      "endereco": "Espaço Aberto — Campinas, SP",
+      "sobre": "Festa de lançamento do aplicativo com shows surpresa e ingressos promocionais.",
       "codigo": "",
       "boleto": "",
       "img": 3
