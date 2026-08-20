@@ -1,16 +1,9 @@
-import java.util.Properties
-
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.google.services)
 }
-
-val mapsApiKey: String = Properties().apply {
-    val file = rootProject.file("local.properties")
-    if (file.exists()) file.inputStream().use(::load)
-}.getProperty("MAPS_API_KEY") ?: ""
 
 android {
     namespace = "br.com.valmir.eventshow"
@@ -22,8 +15,6 @@ android {
         targetSdk = 37
         versionCode = 2
         versionName = "2.0.0"
-
-        manifestPlaceholders["MAPS_API_KEY"] = mapsApiKey
     }
 
     buildTypes {
@@ -64,8 +55,7 @@ dependencies {
     implementation(libs.androidx.credentials.play.services)
     implementation(libs.google.id)
 
-    implementation(libs.play.services.maps)
-    implementation(libs.maps.compose)
+    implementation(libs.osmdroid)
 
     testImplementation(libs.junit)
 }

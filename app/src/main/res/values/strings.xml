@@ -17,6 +17,7 @@
     <string name="sign_up">Cadastrar</string>
     <string name="error_fill_fields">Preencha e-mail e senha.</string>
     <string name="error_short_password">A senha deve ter pelo menos 6 caracteres.</string>
+    <string name="error_network">Falha de conexão. Verifique sua internet e tente novamente.</string>
     <string name="error_sign_up">Não foi possível criar a conta. Verifique os dados e tente novamente.</string>
 
     <string name="tab_events">Eventos</string>

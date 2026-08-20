@@ -11,6 +11,7 @@ import androidx.lifecycle.viewModelScope
 import br.com.valmir.eventshow.R
 import br.com.valmir.eventshow.data.AuthRepository
 import com.google.android.libraries.identity.googleid.GetGoogleIdOption
+import com.google.firebase.FirebaseNetworkException
 import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,6 +53,8 @@ class LoginViewModel : ViewModel() {
             try {
                 AuthRepository.signIn(state.email.trim(), state.password)
                 _uiState.update { it.copy(signedIn = true) }
+            } catch (e: FirebaseNetworkException) {
+                _uiState.update { it.copy(loading = false, errorRes = R.string.error_network) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
