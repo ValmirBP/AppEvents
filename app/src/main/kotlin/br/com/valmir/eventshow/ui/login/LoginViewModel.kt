@@ -6,6 +6,7 @@ import androidx.credentials.CredentialManager
 import androidx.credentials.CustomCredential
 import androidx.credentials.GetCredentialRequest
 import androidx.credentials.exceptions.GetCredentialCancellationException
+import androidx.credentials.exceptions.NoCredentialException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.valmir.eventshow.R
@@ -84,6 +85,8 @@ class LoginViewModel : ViewModel() {
                 _uiState.update { it.copy(signedIn = true) }
             } catch (e: GetCredentialCancellationException) {
                 _uiState.update { it.copy(loading = false) }
+            } catch (e: NoCredentialException) {
+                _uiState.update { it.copy(loading = false, errorRes = R.string.error_google_no_account) }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

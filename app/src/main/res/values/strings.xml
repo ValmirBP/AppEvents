@@ -10,6 +10,7 @@
     <string name="create_account">Criar conta</string>
     <string name="no_account">Ainda não tem uma conta?</string>
     <string name="error_invalid_credentials">E-mail ou senha inválidos.</string>
+    <string name="error_google_no_account">Nenhuma conta Google no aparelho. Adicione uma em Configurações e tente novamente.</string>
     <string name="error_google_sign_in">Não foi possível entrar com o Google.</string>
 
     <string name="sign_up_title">Criar conta</string>
