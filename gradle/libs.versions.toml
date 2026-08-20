@@ -12,11 +12,13 @@ credentials = "1.6.0"
 googleId = "1.2.0"
 firebaseBom = "34.18.0"
 googleServices = "4.5.0"
+coreSplashscreen = "1.2.0"
 osmdroid = "6.1.20"
 junit = "4.13.2"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
+androidx-core-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "coreSplashscreen" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", version.ref = "composeBom" }
 androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }

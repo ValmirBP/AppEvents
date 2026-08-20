@@ -11,7 +11,11 @@ import br.com.valmir.eventshow.ui.home.HomeScreen
 import br.com.valmir.eventshow.ui.login.LoginScreen
 import br.com.valmir.eventshow.ui.purchases.PurchaseDetailScreen
 import br.com.valmir.eventshow.ui.signup.SignUpScreen
+import br.com.valmir.eventshow.ui.splash.SplashScreen
 import kotlinx.serialization.Serializable
+
+@Serializable
+private data object SplashRoute
 
 @Serializable
 private data object LoginRoute
@@ -31,9 +35,17 @@ private data class PurchaseDetailRoute(val eventId: String)
 @Composable
 fun EventShowApp() {
     val navController = rememberNavController()
-    val startDestination: Any = if (AuthRepository.isSignedIn) HomeRoute else LoginRoute
-
-    NavHost(navController = navController, startDestination = startDestination) {
+    NavHost(navController = navController, startDestination = SplashRoute) {
+        composable<SplashRoute> {
+            SplashScreen(
+                onFinished = {
+                    val destination: Any = if (AuthRepository.isSignedIn) HomeRoute else LoginRoute
+                    navController.navigate(destination) {
+                        popUpTo(SplashRoute) { inclusive = true }
+                    }
+                },
+            )
+        }
         composable<LoginRoute> {
             LoginScreen(
                 onSignedIn = {
