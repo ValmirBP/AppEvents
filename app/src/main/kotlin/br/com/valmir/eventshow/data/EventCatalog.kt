@@ -14,6 +14,8 @@ object EventCatalog {
             endereco = "Parque Portugal (Lagoa do Taquaral) — Campinas, SP",
             sobre = "Três dias de shows ao ar livre com artistas nacionais, feira gastronômica e atrações para toda a família.",
             img = 0,
+            lat = -22.8858,
+            lng = -47.0692,
         ),
         Event(
             id = "1",
@@ -22,6 +24,8 @@ object EventCatalog {
             endereco = "Centro de Memória Unicamp — Campinas, SP",
             sobre = "Mesas-redondas e apresentações de pesquisa sobre memória, patrimônio e história regional.",
             img = 1,
+            lat = -22.8172,
+            lng = -47.0694,
         ),
         Event(
             id = "2",
@@ -30,6 +34,8 @@ object EventCatalog {
             endereco = "Barão Geraldo — Campinas, SP",
             sobre = "Encontro da comunidade Android com palestras sobre Kotlin, Jetpack Compose e arquitetura de apps.",
             img = 2,
+            lat = -22.8244,
+            lng = -47.07,
         ),
         Event(
             id = "3",
@@ -38,6 +44,8 @@ object EventCatalog {
             endereco = "Instituto de Artes da Unicamp — Campinas, SP",
             sobre = "Mostra coletiva de arte contemporânea com performances, instalações e conversas com os artistas.",
             img = 3,
+            lat = -22.8186,
+            lng = -47.0669,
         ),
         Event(
             id = "4",
@@ -46,6 +54,8 @@ object EventCatalog {
             endereco = "Expo D. Pedro — Campinas, SP",
             sobre = "Workshop intensivo de liderança para gestores, com estudos de caso e dinâmicas em grupo.",
             img = 0,
+            lat = -22.8721,
+            lng = -47.0559,
         ),
         Event(
             id = "5",
@@ -54,6 +64,8 @@ object EventCatalog {
             endereco = "Estação Cultura — Campinas, SP",
             sobre = "Quarteto de jazz com repertório clássico e releituras brasileiras em uma noite única.",
             img = 1,
+            lat = -22.9058,
+            lng = -47.0631,
         ),
         Event(
             id = "6",
@@ -62,6 +74,8 @@ object EventCatalog {
             endereco = "Praça Arautos da Paz — Campinas, SP",
             sobre = "Centenas de editoras, sessões de autógrafos, contação de histórias e bate-papos com autores.",
             img = 2,
+            lat = -22.9075,
+            lng = -47.0625,
         ),
         Event(
             id = "7",
@@ -70,6 +84,8 @@ object EventCatalog {
             endereco = "Teatro Iguatemi — Campinas, SP",
             sobre = "Noite de comédia com quatro humoristas do circuito nacional e participação da plateia.",
             img = 3,
+            lat = -22.8542,
+            lng = -47.0578,
         ),
         Event(
             id = "8",
@@ -78,6 +94,8 @@ object EventCatalog {
             endereco = "Instituto de Computação da Unicamp — Campinas, SP",
             sobre = "Competição de algoritmos em equipes de três, com desafios de todos os níveis e premiação.",
             img = 0,
+            lat = -22.8153,
+            lng = -47.0692,
         ),
         Event(
             id = "9",
@@ -86,6 +104,8 @@ object EventCatalog {
             endereco = "Parque Taquaral — Campinas, SP",
             sobre = "Concerto gratuito da orquestra municipal com obras de Villa-Lobos e convidados especiais.",
             img = 1,
+            lat = -22.8867,
+            lng = -47.0688,
         ),
         Event(
             id = "10",
@@ -94,6 +114,8 @@ object EventCatalog {
             endereco = "Distrito de Barão Geraldo — Campinas, SP",
             sobre = "Restaurantes e food trucks da região com pratos autorais, música ao vivo e espaço kids.",
             img = 2,
+            lat = -22.8228,
+            lng = -47.0755,
         ),
         Event(
             id = "11",
@@ -102,6 +124,8 @@ object EventCatalog {
             endereco = "Circuito do Taquaral — Campinas, SP",
             sobre = "Prova noturna de 5K e 10K com percurso iluminado, kit atleta e medalha para todos os concluintes.",
             img = 3,
+            lat = -22.8879,
+            lng = -47.0651,
         ),
         Event(
             id = "12",
@@ -110,6 +134,8 @@ object EventCatalog {
             endereco = "Teatro Municipal José de Castro Mendes — Campinas, SP",
             sobre = "Montagem premiada do clássico de Ariano Suassuna com elenco de doze atores em cena.",
             img = 0,
+            lat = -22.9012,
+            lng = -47.0605,
         ),
         Event(
             id = "13",
@@ -118,6 +144,8 @@ object EventCatalog {
             endereco = "Unicamp — Campinas, SP",
             sobre = "Conferência de tecnologia com trilhas de mobile, web, cloud e inteligência artificial.",
             img = 1,
+            lat = -22.8175,
+            lng = -47.0714,
         ),
         Event(
             id = "14",
@@ -126,6 +154,8 @@ object EventCatalog {
             endereco = "Largo do Rosário — Campinas, SP",
             sobre = "Virada do ano com shows, queima de fogos silenciosa e praça de alimentação.",
             img = 2,
+            lat = -22.9037,
+            lng = -47.0616,
         ),
         Event(
             id = "15",
@@ -134,6 +164,8 @@ object EventCatalog {
             endereco = "Parque Dom Pedro — Campinas, SP",
             sobre = "Edição de verão com trinta food trucks, cervejas artesanais e bandas locais.",
             img = 3,
+            lat = -22.8925,
+            lng = -47.0489,
         ),
         Event(
             id = "16",
@@ -142,6 +174,8 @@ object EventCatalog {
             endereco = "Museu da Imagem e do Som — Campinas, SP",
             sobre = "Mostra competitiva de curtas-metragens brasileiros com debates após as sessões.",
             img = 0,
+            lat = -22.9004,
+            lng = -47.0641,
         ),
         Event(
             id = "17",
@@ -150,6 +184,8 @@ object EventCatalog {
             endereco = "Arena Golden — Campinas, SP",
             sobre = "Finais presenciais com as oito melhores equipes da temporada e transmissão ao vivo.",
             img = 1,
+            lat = -22.8494,
+            lng = -47.0656,
         ),
         Event(
             id = "18",
@@ -158,6 +194,8 @@ object EventCatalog {
             endereco = "Centro de Convivência — Campinas, SP",
             sobre = "Discos, HQs, games antigos e brechós em um fim de semana dedicado à nostalgia.",
             img = 2,
+            lat = -22.9081,
+            lng = -47.0619,
         ),
         Event(
             id = "19",
@@ -166,6 +204,8 @@ object EventCatalog {
             endereco = "Espaço Aberto — Campinas, SP",
             sobre = "Festa de lançamento do aplicativo com shows surpresa e ingressos promocionais.",
             img = 3,
+            lat = -22.9099,
+            lng = -47.0626,
         )
     )
 }

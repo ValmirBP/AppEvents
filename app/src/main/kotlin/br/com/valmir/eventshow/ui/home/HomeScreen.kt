@@ -29,6 +29,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.com.valmir.eventshow.R
 import br.com.valmir.eventshow.ui.events.EventsScreen
@@ -55,6 +56,7 @@ fun HomeScreen(
     viewModel: EventsViewModel = viewModel(),
 ) {
     var selectedTab by rememberSaveable { mutableStateOf(HomeTab.Events) }
+    val events by viewModel.events.collectAsStateWithLifecycle()
 
     Scaffold(
         topBar = {
@@ -99,7 +101,11 @@ fun HomeScreen(
                 viewModel = viewModel,
                 modifier = contentModifier,
             )
-            HomeTab.Map -> MapScreen(modifier = contentModifier)
+            HomeTab.Map -> MapScreen(
+                events = events.orEmpty(),
+                onEventClick = onEventClick,
+                modifier = contentModifier,
+            )
             HomeTab.Purchases -> PurchasesScreen(
                 onPurchaseClick = onPurchaseClick,
                 viewModel = viewModel,

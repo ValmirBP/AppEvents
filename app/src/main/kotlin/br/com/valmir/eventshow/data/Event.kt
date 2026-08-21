@@ -11,8 +11,14 @@ data class Event(
     val codigo: String = "",
     val boleto: String = "",
     val img: Int = 0,
+    val lat: Double = 0.0,
+    val lng: Double = 0.0,
 ) {
     @get:Exclude
     val purchased: Boolean
         get() = boleto.isNotBlank()
+
+    @get:Exclude
+    val hasLocation: Boolean
+        get() = lat != 0.0 || lng != 0.0
 }

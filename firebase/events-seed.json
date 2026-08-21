@@ -7,7 +7,9 @@
       "sobre": "Três dias de shows ao ar livre com artistas nacionais, feira gastronômica e atrações para toda a família.",
       "codigo": "",
       "boleto": "",
-      "img": 0
+      "img": 0,
+      "lat": -22.8858,
+      "lng": -47.0692
     },
     {
       "nome": "IX Seminário Nacional do Centro de Memória",
@@ -16,7 +18,9 @@
       "sobre": "Mesas-redondas e apresentações de pesquisa sobre memória, patrimônio e história regional.",
       "codigo": "",
       "boleto": "",
-      "img": 1
+      "img": 1,
+      "lat": -22.8172,
+      "lng": -47.0694
     },
     {
       "nome": "Kotlin Everywhere Campinas",
@@ -25,7 +29,9 @@
       "sobre": "Encontro da comunidade Android com palestras sobre Kotlin, Jetpack Compose e arquitetura de apps.",
       "codigo": "",
       "boleto": "",
-      "img": 2
+      "img": 2,
+      "lat": -22.8244,
+      "lng": -47.07
     },
     {
       "nome": "am_be_do — Instituto de Artes",
@@ -34,7 +40,9 @@
       "sobre": "Mostra coletiva de arte contemporânea com performances, instalações e conversas com os artistas.",
       "codigo": "",
       "boleto": "",
-      "img": 3
+      "img": 3,
+      "lat": -22.8186,
+      "lng": -47.0669
     },
     {
       "nome": "Liderança Avançada",
@@ -43,7 +51,9 @@
       "sobre": "Workshop intensivo de liderança para gestores, com estudos de caso e dinâmicas em grupo.",
       "codigo": "",
       "boleto": "",
-      "img": 0
+      "img": 0,
+      "lat": -22.8721,
+      "lng": -47.0559
     },
     {
       "nome": "Noite do Jazz no Centro",
@@ -52,7 +62,9 @@
       "sobre": "Quarteto de jazz com repertório clássico e releituras brasileiras em uma noite única.",
       "codigo": "",
       "boleto": "",
-      "img": 1
+      "img": 1,
+      "lat": -22.9058,
+      "lng": -47.0631
     },
     {
       "nome": "Feira do Livro de Campinas",
@@ -61,7 +73,9 @@
       "sobre": "Centenas de editoras, sessões de autógrafos, contação de histórias e bate-papos com autores.",
       "codigo": "",
       "boleto": "",
-      "img": 2
+      "img": 2,
+      "lat": -22.9075,
+      "lng": -47.0625
     },
     {
       "nome": "Stand-up: Riso Aberto",
@@ -70,7 +84,9 @@
       "sobre": "Noite de comédia com quatro humoristas do circuito nacional e participação da plateia.",
       "codigo": "",
       "boleto": "",
-      "img": 3
+      "img": 3,
+      "lat": -22.8542,
+      "lng": -47.0578
     },
     {
       "nome": "Maratona de Programação",
@@ -79,7 +95,9 @@
       "sobre": "Competição de algoritmos em equipes de três, com desafios de todos os níveis e premiação.",
       "codigo": "",
       "boleto": "",
-      "img": 0
+      "img": 0,
+      "lat": -22.8153,
+      "lng": -47.0692
     },
     {
       "nome": "Orquestra Sinfônica ao Ar Livre",
@@ -88,7 +106,9 @@
       "sobre": "Concerto gratuito da orquestra municipal com obras de Villa-Lobos e convidados especiais.",
       "codigo": "",
       "boleto": "",
-      "img": 1
+      "img": 1,
+      "lat": -22.8867,
+      "lng": -47.0688
     },
     {
       "nome": "Festival Gastronômico de Barão",
@@ -97,7 +117,9 @@
       "sobre": "Restaurantes e food trucks da região com pratos autorais, música ao vivo e espaço kids.",
       "codigo": "",
       "boleto": "",
-      "img": 2
+      "img": 2,
+      "lat": -22.8228,
+      "lng": -47.0755
     },
     {
       "nome": "Corrida Noturna 10K",
@@ -106,7 +128,9 @@
       "sobre": "Prova noturna de 5K e 10K com percurso iluminado, kit atleta e medalha para todos os concluintes.",
       "codigo": "",
       "boleto": "",
-      "img": 3
+      "img": 3,
+      "lat": -22.8879,
+      "lng": -47.0651
     },
     {
       "nome": "Teatro: O Auto da Compadecida",
@@ -115,7 +139,9 @@
       "sobre": "Montagem premiada do clássico de Ariano Suassuna com elenco de doze atores em cena.",
       "codigo": "",
       "boleto": "",
-      "img": 0
+      "img": 0,
+      "lat": -22.9012,
+      "lng": -47.0605
     },
     {
       "nome": "DevFest Campinas",
@@ -124,7 +150,9 @@
       "sobre": "Conferência de tecnologia com trilhas de mobile, web, cloud e inteligência artificial.",
       "codigo": "",
       "boleto": "",
-      "img": 1
+      "img": 1,
+      "lat": -22.8175,
+      "lng": -47.0714
     },
     {
       "nome": "Réveillon na Praça",
@@ -133,7 +161,9 @@
       "sobre": "Virada do ano com shows, queima de fogos silenciosa e praça de alimentação.",
       "codigo": "",
       "boleto": "",
-      "img": 2
+      "img": 2,
+      "lat": -22.9037,
+      "lng": -47.0616
     },
     {
       "nome": "Encontro de Food Trucks",
@@ -142,7 +172,9 @@
       "sobre": "Edição de verão com trinta food trucks, cervejas artesanais e bandas locais.",
       "codigo": "",
       "boleto": "",
-      "img": 3
+      "img": 3,
+      "lat": -22.8925,
+      "lng": -47.0489
     },
     {
       "nome": "Festival de Cinema Curta Campinas",
@@ -151,7 +183,9 @@
       "sobre": "Mostra competitiva de curtas-metragens brasileiros com debates após as sessões.",
       "codigo": "",
       "boleto": "",
-      "img": 0
+      "img": 0,
+      "lat": -22.9004,
+      "lng": -47.0641
     },
     {
       "nome": "Campeonato de E-sports",
@@ -160,7 +194,9 @@
       "sobre": "Finais presenciais com as oito melhores equipes da temporada e transmissão ao vivo.",
       "codigo": "",
       "boleto": "",
-      "img": 1
+      "img": 1,
+      "lat": -22.8494,
+      "lng": -47.0656
     },
     {
       "nome": "Feira de Vinil e Cultura Retrô",
@@ -169,7 +205,9 @@
       "sobre": "Discos, HQs, games antigos e brechós em um fim de semana dedicado à nostalgia.",
       "codigo": "",
       "boleto": "",
-      "img": 2
+      "img": 2,
+      "lat": -22.9081,
+      "lng": -47.0619
     },
     {
       "nome": "Aniversário do EventShow",
@@ -178,7 +216,9 @@
       "sobre": "Festa de lançamento do aplicativo com shows surpresa e ingressos promocionais.",
       "codigo": "",
       "boleto": "",
-      "img": 3
+      "img": 3,
+      "lat": -22.9099,
+      "lng": -47.0626
     }
   ]
 }
