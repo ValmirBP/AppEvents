@@ -1,57 +1,74 @@
 # EventShow
 
-Aplicativo Android de venda de ingressos para eventos, escrito em Kotlin com
-Jetpack Compose. Projeto de estudo: os eventos são mocados e o pagamento por
-boleto é simulado.
+Android app for buying event tickets, written in Kotlin with Jetpack
+Compose. Study project: events are mocked and the boleto payment is
+simulated.
 
-## Funcionalidades
+## Screens
 
-- Login por e-mail/senha e com conta Google (Firebase Authentication)
-- Lista de eventos em tempo real (Firebase Realtime Database)
-- Detalhe do evento com geração de boleto simulada
-- Histórico de compras e código de acesso ao evento
-- Mapa dos eventos com OpenStreetMap (sem chave de API)
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/splash.png" width="200" alt="Splash"><br>Splash</td>
+    <td align="center"><img src="docs/screenshots/login.png" width="200" alt="Login"><br>Login</td>
+    <td align="center"><img src="docs/screenshots/eventos.png" width="200" alt="Event list"><br>Events</td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/evento-detalhe.png" width="200" alt="Event detail"><br>Detail</td>
+    <td align="center"><img src="docs/screenshots/boleto.png" width="200" alt="Generated boleto"><br>Boleto</td>
+    <td align="center"><img src="docs/screenshots/mapa.png" width="200" alt="Event map"><br>Map</td>
+  </tr>
+</table>
+
+## Features
+
+- Email/password and Google sign-in (Firebase Authentication)
+- Real-time event list (Firebase Realtime Database)
+- Event detail with simulated boleto generation
+- Purchase history and event access code
+- Event map with OpenStreetMap (no API key required); tapping a marker
+  opens the corresponding event's detail screen
 
 ## Stack
 
 - Kotlin, Jetpack Compose (Material 3), Navigation Compose
 - ViewModel + StateFlow, coroutines
-- Firebase Auth (Credential Manager para o login Google) e Realtime Database
+- Firebase Auth (Credential Manager for Google sign-in) and Realtime Database
 - osmdroid (OpenStreetMap)
-- Gradle com Kotlin DSL e version catalog
+- Gradle with Kotlin DSL and version catalog
 
-## Configuração
+## Setup
 
-O projeto compila com o Android Studio atual (AGP 9.x, SDK 37).
+The project builds with the current Android Studio (AGP 9.x, SDK 37).
 
 ### 1. Firebase
 
-1. Crie um projeto no [console do Firebase](https://console.firebase.google.com/).
-2. Registre o app Android com o pacote `br.com.valmir.eventshow` e adicione o
-   SHA-1 do seu keystore de debug (necessário para o login Google):
+1. Create a project in the [Firebase console](https://console.firebase.google.com/).
+2. Register the Android app with the package `br.com.valmir.eventshow` and
+   add your debug keystore's SHA-1 (required for Google sign-in):
 
    ```
    ./gradlew signingReport
    ```
 
-3. Baixe o `google-services.json` e salve em `app/google-services.json`.
-   O arquivo é ignorado pelo git — cada máquina usa o seu.
-4. Em **Authentication → Sign-in method**, ative **E-mail/senha** e **Google**.
+3. Download `google-services.json` and save it as `app/google-services.json`.
+   The file is gitignored — each machine uses its own.
+4. In **Authentication → Sign-in method**, enable **Email/Password** and
+   **Google**.
 
 ### 2. Realtime Database
 
-1. Crie o database no console do Firebase.
-2. Importe o arquivo [`firebase/events-seed.json`](firebase/events-seed.json)
-   na raiz do database (⋮ → *Importar JSON*).
+1. Create the database in the Firebase console.
+2. Import [`firebase/events-seed.json`](firebase/events-seed.json) at the
+   database root (⋮ → *Import JSON*).
 
-### 3. Rodar
+### 3. Run
 
 ```
 ./gradlew installDebug
 ```
 
-O mapa não precisa de configuração: os tiles vêm do OpenStreetMap.
+The map needs no configuration: tiles come from OpenStreetMap.
 
-## Autor
+## Author
 
 Valmir de Barros Pedro — valmirpsn@gmail.com
