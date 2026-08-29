@@ -105,6 +105,14 @@ fun HomeScreen(
                 events = events.orEmpty(),
                 onEventClick = onEventClick,
                 modifier = contentModifier,
+                initialLat = viewModel.mapCameraLat,
+                initialLng = viewModel.mapCameraLng,
+                initialZoom = viewModel.mapCameraZoom,
+                onCameraChange = { lat, lng, zoom ->
+                    viewModel.mapCameraLat = lat
+                    viewModel.mapCameraLng = lng
+                    viewModel.mapCameraZoom = zoom
+                },
             )
             HomeTab.Purchases -> PurchasesScreen(
                 onPurchaseClick = onPurchaseClick,

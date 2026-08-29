@@ -14,4 +14,10 @@ class EventsViewModel : ViewModel() {
     val events: StateFlow<List<Event>?> = EventRepository.events
         .catch { emit(emptyList()) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
+    // Sobrevive à troca de abas (o ViewModel é compartilhado em HomeScreen),
+    // então o mapa não perde a posição ao sair e voltar para a aba Mapa.
+    var mapCameraLat: Double? = null
+    var mapCameraLng: Double? = null
+    var mapCameraZoom: Double? = null
 }
