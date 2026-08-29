@@ -49,6 +49,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.com.valmir.eventshow.R
+import br.com.valmir.eventshow.data.AuthRepository
 
 @Composable
 fun LoginScreen(
@@ -57,11 +58,18 @@ fun LoginScreen(
     viewModel: LoginViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val isSignedIn by AuthRepository.isSignedInFlow.collectAsStateWithLifecycle()
     val context = LocalContext.current
     var showPassword by remember { mutableStateOf(false) }
 
     LaunchedEffect(state.signedIn) {
         if (state.signedIn) onSignedIn()
+    }
+
+    // Cobre o caso raro de uma chamada de login que expirou na tela (erro de
+    // timeout exibido), mas terminou com sucesso em segundo plano depois.
+    LaunchedEffect(isSignedIn) {
+        if (isSignedIn == true) onSignedIn()
     }
 
     Scaffold { innerPadding ->

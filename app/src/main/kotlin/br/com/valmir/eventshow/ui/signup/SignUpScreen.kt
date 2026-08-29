@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import br.com.valmir.eventshow.R
+import br.com.valmir.eventshow.data.AuthRepository
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -44,9 +45,16 @@ fun SignUpScreen(
     viewModel: SignUpViewModel = viewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val isSignedIn by AuthRepository.isSignedInFlow.collectAsStateWithLifecycle()
 
     LaunchedEffect(state.signedUp) {
         if (state.signedUp) onSignedUp()
+    }
+
+    // Cobre o caso raro de um cadastro que expirou na tela (erro de timeout
+    // exibido), mas terminou com sucesso em segundo plano depois.
+    LaunchedEffect(isSignedIn) {
+        if (isSignedIn == true) onSignedUp()
     }
 
     Scaffold(

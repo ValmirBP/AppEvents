@@ -1,6 +1,8 @@
 package br.com.valmir.eventshow.ui
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
@@ -35,11 +37,14 @@ private data class PurchaseDetailRoute(val eventId: String)
 @Composable
 fun EventShowApp() {
     val navController = rememberNavController()
+    val isSignedIn by AuthRepository.isSignedInFlow.collectAsStateWithLifecycle()
+
     NavHost(navController = navController, startDestination = SplashRoute) {
         composable<SplashRoute> {
             SplashScreen(
+                ready = isSignedIn != null,
                 onFinished = {
-                    val destination: Any = if (AuthRepository.isSignedIn) HomeRoute else LoginRoute
+                    val destination: Any = if (isSignedIn == true) HomeRoute else LoginRoute
                     navController.navigate(destination) {
                         popUpTo(SplashRoute) { inclusive = true }
                     }

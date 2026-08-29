@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import br.com.valmir.eventshow.R
 import br.com.valmir.eventshow.data.AuthRepository
 import com.google.firebase.FirebaseNetworkException
+import com.google.firebase.auth.FirebaseAuthUserCollisionException
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -51,6 +52,8 @@ class SignUpViewModel : ViewModel() {
             try {
                 AuthRepository.signUp(state.email.trim(), state.password)
                 _uiState.update { it.copy(signedUp = true) }
+            } catch (e: FirebaseAuthUserCollisionException) {
+                _uiState.update { it.copy(loading = false, errorRes = R.string.error_email_in_use) }
             } catch (e: FirebaseNetworkException) {
                 _uiState.update { it.copy(loading = false, errorRes = R.string.error_network) }
             } catch (e: CancellationException) {

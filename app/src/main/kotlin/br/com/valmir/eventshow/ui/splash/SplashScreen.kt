@@ -13,7 +13,10 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -32,14 +35,22 @@ private val Teal = Color(0xFF0F766E)
 private val TealLight = Color(0xFFCCF1EC)
 
 @Composable
-fun SplashScreen(onFinished: () -> Unit) {
+fun SplashScreen(ready: Boolean, onFinished: () -> Unit) {
     val alpha = remember { Animatable(0f) }
     val scale = remember { Animatable(0.85f) }
+    var minDurationElapsed by remember { mutableStateOf(false) }
 
     LaunchedEffect(Unit) {
         launchAnimations(alpha, scale)
         delay(700)
-        onFinished()
+        minDurationElapsed = true
+    }
+
+    // Espera tanto a animação de marca terminar quanto o Firebase confirmar
+    // se há uma sessão restaurada, para não mandar um usuário já logado
+    // para a tela de login por causa de um delay fixo vencendo primeiro.
+    LaunchedEffect(ready, minDurationElapsed) {
+        if (ready && minDurationElapsed) onFinished()
     }
 
     Box(
