@@ -3,7 +3,6 @@ package br.com.valmir.eventshow.ui.events
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.com.valmir.eventshow.data.BoletoGenerator
-import br.com.valmir.eventshow.data.Event
 import br.com.valmir.eventshow.data.EventRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -17,9 +16,9 @@ import kotlinx.coroutines.launch
 
 class EventDetailViewModel(private val eventId: String) : ViewModel() {
 
-    val event: StateFlow<Event?> = EventRepository.events
-        .map { events -> events.firstOrNull { it.id == eventId } }
-        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+    val uiState: StateFlow<EventLookupState> = EventRepository.events
+        .map { events -> events.lookupState(eventId) }
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), EventLookupState.Loading)
 
     private val _quantity = MutableStateFlow(1)
     val quantity: StateFlow<Int> = _quantity.asStateFlow()
@@ -40,7 +39,7 @@ class EventDetailViewModel(private val eventId: String) : ViewModel() {
         viewModelScope.launch {
             _generating.value = true
             try {
-                EventRepository.saveBoleto(eventId, BoletoGenerator.generate())
+                EventRepository.purchase(eventId, BoletoGenerator.generate(), _quantity.value)
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

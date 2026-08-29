@@ -20,6 +20,7 @@
     <string name="error_short_password">A senha deve ter pelo menos 6 caracteres.</string>
     <string name="error_network">Falha de conexão. Verifique sua internet e tente novamente.</string>
     <string name="error_sign_up">Não foi possível criar a conta. Verifique os dados e tente novamente.</string>
+    <string name="error_email_in_use">Este e-mail já está cadastrado. Tente entrar.</string>
 
     <string name="tab_events">Eventos</string>
     <string name="tab_map">Mapa</string>
@@ -37,6 +38,7 @@
     <string name="increase">Aumentar</string>
     <string name="generate_boleto">Gerar boleto</string>
     <string name="boleto_title">Boleto gerado</string>
+    <string name="tickets_purchased">Ingressos: %1$d</string>
     <string name="boleto_instructions">Use o código de barras abaixo para realizar o pagamento. A compensação leva até 3 dias úteis.</string>
     <string name="copy_code">Copiar código</string>
     <string name="code_copied">Código copiado.</string>
@@ -46,4 +48,5 @@
     <string name="access_code_hint">Apresente este código na entrada do evento.</string>
 
     <string name="event_image">Imagem do evento</string>
+    <string name="event_not_found">Este evento não está mais disponível.</string>
 </resources>

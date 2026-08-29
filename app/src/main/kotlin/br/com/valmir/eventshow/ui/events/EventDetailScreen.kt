@@ -65,7 +65,7 @@ fun EventDetailScreen(
     onBack: () -> Unit,
     viewModel: EventDetailViewModel = viewModel { EventDetailViewModel(eventId) },
 ) {
-    val event by viewModel.event.collectAsStateWithLifecycle()
+    val uiState by viewModel.uiState.collectAsStateWithLifecycle()
     val quantity by viewModel.quantity.collectAsStateWithLifecycle()
     val generating by viewModel.generating.collectAsStateWithLifecycle()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -87,17 +87,42 @@ fun EventDetailScreen(
         },
         snackbarHost = { SnackbarHost(snackbarHostState) },
     ) { innerPadding ->
-        val currentEvent = event
-        if (currentEvent == null) {
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .padding(innerPadding),
-                contentAlignment = Alignment.Center,
-            ) {
-                CircularProgressIndicator()
+        val currentEvent = when (val state = uiState) {
+            EventLookupState.Loading -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    CircularProgressIndicator()
+                }
+                return@Scaffold
             }
-            return@Scaffold
+            EventLookupState.NotFound -> {
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .padding(innerPadding)
+                        .padding(24.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(
+                            text = stringResource(R.string.event_not_found),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            textAlign = TextAlign.Center,
+                        )
+                        Spacer(Modifier.height(16.dp))
+                        OutlinedButton(onClick = onBack) {
+                            Text(stringResource(R.string.back))
+                        }
+                    }
+                }
+                return@Scaffold
+            }
+            is EventLookupState.Found -> state.event
         }
 
         Column(
@@ -142,6 +167,7 @@ fun EventDetailScreen(
                 if (currentEvent.purchased) {
                     BoletoCard(
                         boleto = currentEvent.boleto,
+                        quantidade = currentEvent.quantidade,
                         onCopied = { snackbarHostState.showSnackbar(it) },
                     )
                 } else {
@@ -229,6 +255,7 @@ private fun PurchaseSection(
 @Composable
 private fun BoletoCard(
     boleto: String,
+    quantidade: Int,
     onCopied: suspend (String) -> Unit,
 ) {
     val clipboard = LocalClipboard.current
@@ -244,6 +271,12 @@ private fun BoletoCard(
             Text(
                 text = stringResource(R.string.boleto_title),
                 style = MaterialTheme.typography.titleMedium,
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = stringResource(R.string.tickets_purchased, quantidade),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             Spacer(Modifier.height(8.dp))
             Text(

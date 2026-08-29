@@ -9,18 +9,25 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.callbackFlow
-import kotlinx.coroutines.flow.channelFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.update
-import kotlinx.coroutines.launch
 import kotlinx.coroutines.tasks.await
 
 object EventRepository {
 
     private val eventsRef get() = Firebase.database.reference.child("evento")
 
-    private val localEvents = MutableStateFlow(EventCatalog.events)
+    // Sobrepõe a compra feita localmente por cima da lista vigente, para que
+    // ela nunca desapareça mesmo que a escrita no Firebase falhe ou demore.
+    private data class PurchaseOverride(val boleto: String, val quantidade: Int)
 
-    private val remoteEvents: Flow<List<Event>> = callbackFlow {
+    private val localPurchases = MutableStateFlow<Map<String, PurchaseOverride>>(emptyMap())
+
+    // null = Firebase ainda não respondeu; lista vazia = respondeu sem dados.
+    // Em ambos os casos cai no catálogo local, para o app funcionar mesmo
+    // sem banco configurado ou se o nó "evento" for esvaziado depois.
+    private val remoteEvents: Flow<List<Event>?> = callbackFlow<List<Event>?> {
         val listener = object : ValueEventListener {
             override fun onDataChange(snapshot: DataSnapshot) {
                 val events = snapshot.children.mapNotNull { child ->
@@ -36,27 +43,25 @@ object EventRepository {
         }
         eventsRef.addValueEventListener(listener)
         awaitClose { eventsRef.removeEventListener(listener) }
-    }
+    }.onStart { emit(null) }
 
-    // O catálogo local aparece de imediato; os dados do Firebase assumem
-    // assim que existirem, para o app funcionar mesmo sem banco configurado.
-    val events: Flow<List<Event>> = channelFlow {
-        var remoteHasData = false
-        launch {
-            localEvents.collect { if (!remoteHasData) send(it) }
-        }
-        remoteEvents.collect { remote ->
-            if (remote.isNotEmpty()) {
-                remoteHasData = true
-                send(remote)
+    val events: Flow<List<Event>> = combine(remoteEvents, localPurchases) { remote, overrides ->
+        val base = if (remote.isNullOrEmpty()) EventCatalog.events else remote
+        if (overrides.isEmpty()) {
+            base
+        } else {
+            base.map { event ->
+                overrides[event.id]?.let { event.copy(boleto = it.boleto, quantidade = it.quantidade) } ?: event
             }
         }
     }
 
-    suspend fun saveBoleto(eventId: String, boleto: String) {
-        localEvents.update { list ->
-            list.map { if (it.id == eventId) it.copy(boleto = boleto) else it }
+    suspend fun purchase(eventId: String, boleto: String, quantidade: Int) {
+        localPurchases.update { it + (eventId to PurchaseOverride(boleto, quantidade)) }
+        runCatching {
+            eventsRef.child(eventId)
+                .updateChildren(mapOf("boleto" to boleto, "quantidade" to quantidade))
+                .await()
         }
-        runCatching { eventsRef.child(eventId).child("boleto").setValue(boleto).await() }
     }
 }

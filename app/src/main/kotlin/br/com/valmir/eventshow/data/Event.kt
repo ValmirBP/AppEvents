@@ -10,6 +10,7 @@ data class Event(
     val sobre: String = "",
     val codigo: String = "",
     val boleto: String = "",
+    val quantidade: Int = 1,
     val img: Int = 0,
     val lat: Double = 0.0,
     val lng: Double = 0.0,
